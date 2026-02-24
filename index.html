@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRUCTURE JAVASCRIPTE DOM</title>
+    <style>
+        /* Base Thème Sombre & Centrage */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.7;
+            background-color: #e6dfdf;
+            color: #43a3c1;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        header {
+            padding: 3rem 1rem;
+            background: green;
+            border-bottom: 1px solid #333;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+            color: white; 
+            text-transform: uppercase;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Section d'introduction spécifique */
+        .definition {
+            font-size: 1.25rem;
+            color: #1a1a1a;
+            padding: 2.5rem;
+            border-radius: 15px;
+            background-color: white;
+            border: 1px solid #1a1a1a;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(247, 223, 30, 0.1);
+        }
+
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: #111;
+            border-radius: 12px;
+            border: 1px solid #222;
+        }
+
+        h2 {
+            color: #ffffff;
+            border-bottom: 1px solid #333;
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        .interface-item {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+        }
+
+        strong {
+            color: #5dade2;
+        }
+
+        pre {
+            background-color: white;
+            color: #1a1a1a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: left;
+            overflow-x: auto;
+            border: 1px solid #444;
+            font-family: 'Consolas', monospace;
+        }
+
+        .code-comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .important {
+            border-left: 4px solid #f7df1e;
+            background-color: #1a1a1a;
+            font-style: italic;
+        }
+
+        footer {
+            padding: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>STRUCTURE JAVASCRIPTE DOM</h1>
+    </header>
+
+    <main>
+        <div class="definition">
+            <p>En JavaScript, le <strong>DOM </strong> est une représentation en mémoire d’une page web sous forme d’arbre d’objets.</p>
+            <p>Il permet à JavaScript (ou à d’autres langages) d’accéder, de lire et de modifier dynamiquement le contenu, la structure et le style d’une page sans la recharger surtout en permetant l'interaction </p>
+        </div>
+
+        <section>
+            <h2>Interfaces Clés du DOM</h2>
+            <p>Le DOM fournit plusieurs interfaces pour interagir avec les documents HTML :</p>
+            <div class="interface-item"><strong>Document :</strong> Représente le document entier.</div>
+            <div class="interface-item"><strong>Element :</strong> Représente un élément HTML spécifique, comme &lt;div&gt; ou &lt;p&gt;.</div>
+            <div class="interface-item"><strong>Node :</strong> Représente un nœud dans l'arbre DOM (élément, attribut ou texte).</div>
+            <div class="interface-item"><strong>Event :</strong> Permet de gérer les événements, comme les clics ou les survols.</div>
+        </section>
+
+        <section>
+            <h2>Structure et Fonctionnalités</h2>
+            <p>Le DOM est organisé comme un arbre d'objets où chacun représente un élément ou un attribut HTML. Cela permet à JavaScript de :</p>
+            <ul style="list-style: none; padding: 0;">
+                <li>permettre l'interaction .</li>
+                <li>Modifier les styles CSS associés.</li>
+                <li>Ajouter ou supprimer des éléments HTML.</li>
+                <li>Réagir aux événements ou en créer de nouveaux.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Manipulation du DOM</h2>
+            <pre>
+<span class="code-comment">// Sélectionner un élément par son ID</span>
+let titre = document.getElementById("monTitre");
+
+<span class="code-comment">// Modifier le contenu de l'élément</span>
+titre.textContent = "Nouveau Titre";
+
+<span class="code-comment">// Changer le style de l'élément</span>
+titre.style.color = "blue";
+
+<span class="code-comment">// Créer un nouvel élément</span>
+let nouvPara = document.createElement("p");
+nouvPara.textContent = "Ceci est un nouveau paragraphe.";
+
+<span class="code-comment">// Ajouter l'élément au DOM</span>
+document.body.appendChild(nouvPara);</pre>
+        </section>
+
+        <section>
+            <h2>Importance des Événements</h2>
+            <p>Les événements jouent un rôle crucial dans les interactions utilisateur. Par exemple, un clic sur un bouton peut déclencher une fonction JavaScript.</p>
+            <pre>
+<span class="code-comment">// Sélectionner un bouton</span>
+let bouton = document.getElementById("monBouton");
+
+<span class="code-comment">// Ajouter un gestionnaire d'événement</span>
+bouton.addEventListener("click", function() {
+    alert("Bouton cliqué !");
+});</pre>
+        </section>
+
+        <section class="important">
+            <h2>Considérations Importantes</h2>
+            <p>Le DOM est une norme définie et est indépendant de la plateforme ou du langage.</p>
+            <p>Il est essentiel pour créer des pages web dynamiques et interactives. Cependant, il est important de manipuler le DOM avec précaution pour éviter des problèmes de performance, surtout sur des documents complexes.</p>
+        </section>
+    </main>
+
+</body>
+</html>
